@@ -52,7 +52,7 @@ Las contraseñas admiten de 8 caracteres a 72 bytes, mayúscula Unicode, signo y
 
 No hay evidencia independiente de haber terminado en siete horas ni de comunicaciones externas. Esos puntos conservan su estado externo.
 
-La instalación Linux y adaptación a PostgreSQL están documentadas, sin ejecución en un host Linux ni migración efectiva a PostgreSQL. La prueba utiliza MySQL para desarrollo y pruebas.
+El CI de GitHub para el commit 06b2cad8 ejecutó en un runner Ubuntu efímero la instalación Composer/npm, build Vite, migraciones y suite Laravel en MySQL, y migraciones más seeders en PostgreSQL 16 ([ejecución](https://github.com/Mash-Light/GESTION-USUARIOS/actions/runs/49161815248)). No se realizó un despliegue de producción en un host Linux independiente, que queda fuera del alcance de esta prueba. El desarrollo y la suite de Laravel usan MySQL; no se afirma que la aplicación completa haya sido migrada o probada en PostgreSQL.
 
 Con autorización explícita se normalizaron dos nombres de usuario y cinco identificaciones sintéticas de desarrollo. Se verificó que correos y hashes de contraseña permanecieran idénticos y que se conservaran siete personas y dos cuentas. Se aplicó la migración técnica y se sincronizaron los roles y menú predeterminados. La rutina de desarrollo devolvió los seis campos esperados. La revisión posterior encontró cero identificaciones o usernames inválidos. El respaldo privado guarda solo los campos afectados y la definición anterior de la rutina, fuera de Git.
 

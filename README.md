@@ -63,6 +63,6 @@ Autenticación por correo o usuario, sesión única con logins simultáneos, blo
 - [Migración visual desde Bolt](backend/docs/MIGRACION-VISUAL-BOLT.md).
 - [Decisiones técnicas y adaptación de motor](backend/docs/DECISIONES.md).
 
-La guía Linux está documentada, sin instalación ejecutada en Linux limpio. Tampoco existe evidencia independiente del plazo original de siete horas. Estos límites permanecen explícitos; no se declara cumplimiento absoluto.
+La guía de instalación Linux está documentada. El CI ejecutó instalación de dependencias, compilación, migraciones y pruebas en runners Ubuntu efímeros; no se desplegó en un host Linux independiente, que no es requisito de esta prueba. El tiempo efectivo de siete horas y cualquier comunicación de ampliación requieren evidencia auténtica que no está disponible.
 
 La versión anterior permanece recuperable en el historial Git. Se reemplaza su contenido mediante un commit normal, sin reescritura del historial. No se incluyen secretos, dependencias ni compilaciones generadas.
