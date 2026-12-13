@@ -4,14 +4,14 @@ Gestión de personas y cuentas con **Laravel 13, PHP 8.5, React 19, Vite y MySQL
 
 ## Organización
 
-| Ruta | Contenido |
-| --- | --- |
-| `backend/app` | Controladores, servicios de negocio, modelos y autorización |
-| `backend/resources/js` | Frontend React: pantallas, componentes y servicios API |
-| `backend/resources/css` | Estilos de la interfaz |
-| `backend/database` | Migraciones, seeders y procedimiento SQL |
-| `backend/tests` | Pruebas funcionales, integración y concurrencia |
-| `backend/docs` | Matriz de 51 requisitos, decisiones, evidencias y guía Linux |
+| Ruta                    | Contenido                                                    |
+| ----------------------- | ------------------------------------------------------------ |
+| `backend/app`           | Controladores, servicios de negocio, modelos y autorización  |
+| `backend/resources/js`  | Frontend React: pantallas, componentes y servicios API       |
+| `backend/resources/css` | Estilos de la interfaz                                       |
+| `backend/database`      | Migraciones, seeders y procedimiento SQL                     |
+| `backend/tests`         | Pruebas funcionales, integración y concurrencia              |
+| `backend/docs`          | Matriz de 51 requisitos, decisiones, evidencias y guía Linux |
 
 ## Instalación
 
@@ -63,6 +63,6 @@ Autenticación por correo o usuario, sesión única con logins simultáneos, blo
 - [Migración visual desde Bolt](backend/docs/MIGRACION-VISUAL-BOLT.md).
 - [Decisiones técnicas y adaptación de motor](backend/docs/DECISIONES.md).
 
-La guía Linux está documentada, sin instalación ejecutada en Linux limpio. Tampoco existe evidencia independiente del plazo original de siete horas. Estos límites permanecen explícitos; no se declara cumplimiento absoluto.
+La guía de instalación Linux está documentada. El CI ejecutó instalación de dependencias, compilación, migraciones y pruebas en runners Ubuntu efímeros; no se desplegó en un host Linux independiente, que no es requisito de esta prueba. El plazo de siete horas perteneció al ejercicio ya finalizado; por decisión del usuario no es una condición de aceptación actual.
 
 La versión anterior permanece recuperable en el historial Git. Se reemplaza su contenido mediante un commit normal, sin reescritura del historial. No se incluyen secretos, dependencias ni compilaciones generadas.

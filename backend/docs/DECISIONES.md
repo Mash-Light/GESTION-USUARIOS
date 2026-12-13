@@ -14,7 +14,7 @@ El código utiliza consultas parametrizadas. El SQL de rutina es DDL estático s
 
 ## PostgreSQL como alternativa
 
-Esta sección describe una adaptación propuesta, sin afirmar una migración probada. Crear bases y cuentas independientes, usar PDO PostgreSQL y la conexión pgsql, y ejecutar las migraciones en un entorno vacío aislado. Sustituir tipos unsigned por enteros con CHECK donde se necesite la misma restricción y revisar booleanos, autoincrementos, JSON, fechas y colaciones.
+El CI comprobó en PostgreSQL 16 la ejecución de migraciones y seeders en una base efímera. Esto no constituye una migración del entorno del proyecto ni una ejecución de toda la suite Laravel en PostgreSQL; desarrollo y pruebas funcionales siguen usando MySQL. Crear bases y cuentas independientes, usar PDO PostgreSQL y la conexión pgsql, y ejecutar las migraciones en un entorno vacío aislado. Sustituir tipos unsigned por enteros con CHECK donde se necesite la misma restricción y revisar booleanos, autoincrementos, JSON, fechas y colaciones.
 
 Reescribir la rutina MySQL como función PostgreSQL que retorne una tabla o procedimiento con contrato de salida equivalente, y cambiar su invocación. Revisar COLLATION y sensibilidad a mayúsculas y acentos para identidad, comparación de correo y LIKE/ILIKE. Mantener normalización consistente y los índices únicos. Probar registros eliminados lógicamente y secuencias tras importar datos.
 
@@ -24,4 +24,4 @@ Volver a obtener EXPLAIN en el motor destino. Repetir pruebas funcionales, concu
 
 ## Límites de entrega
 
-Las siete horas y cualquier comunicación externa solo pueden verificarse con registros reales. La revisión del PDF distingue el modelo ilustrativo de sus reglas obligatorias. Los pendientes verificables se mantienen en la matriz. La documentación Linux describe el procedimiento, y debe registrarse por separado cualquier ejecución real en Linux.
+El usuario confirmó que el plazo de siete horas perteneció al ejercicio ya finalizado y lo excluyó de la aceptación actual; la matriz conserva R01 como N/A histórico sin reconstruir tiempos ni comunicaciones. La revisión del PDF distingue el modelo ilustrativo de sus reglas obligatorias y conserva los demás estados verificables.
