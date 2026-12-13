@@ -10,9 +10,7 @@ class RequirePermission
 {
     public function handle(Request $request, Closure $next, string $permission): Response
     {
-        if (! $request->user()?->hasPermission($permission)) {
-            abort(403, 'No tienes permiso para realizar esta acción.');
-        }
+        abort_unless($request->user()?->hasPermissionTo($permission), 403, 'No tienes permiso para realizar esta acción.');
 
         return $next($request);
     }

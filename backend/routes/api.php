@@ -1,56 +1,45 @@
 <?php
 
-use App\Domain\Access\Models\NavigationItem;
-use App\Domain\Auth\Http\Controllers\AuthenticationController;
-use App\Domain\Auth\Http\Controllers\PasswordResetController;
-use App\Domain\Dashboard\Http\Controllers\DashboardController;
-use App\Domain\Imports\Http\Controllers\ImportController;
-use App\Domain\People\Http\Controllers\PeopleController;
-use App\Domain\People\Http\Controllers\ProfileController;
-use App\Http\Middleware\EnsureActiveSession;
-use App\Http\Middleware\RequirePermission;
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\AuditController;
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\ImportController;
+use App\Http\Controllers\Api\PersonController;
+use App\Http\Controllers\Api\RoleController;
+use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
 
-Route::post('/login', [AuthenticationController::class, 'login']);
-Route::post('/forgot-password', [PasswordResetController::class, 'send']);
-Route::post('/reset-password', [PasswordResetController::class, 'reset']);
-
-Route::middleware(['auth:sanctum', EnsureActiveSession::class])->group(function (): void {
-    Route::get('/user', [AuthenticationController::class, 'current']);
-    Route::patch('/profile', [ProfileController::class, 'update']);
-    Route::post('/logout', [AuthenticationController::class, 'logout']);
-
-    Route::get('/navigation', function (Request $request) {
-        $permissionSlugs = $request->user()->roles()
-            ->with('permissions')
-            ->get()
-            ->flatMap(fn ($role) => $role->permissions->pluck('slug'))
-            ->unique()
-            ->values();
-
-        $items = NavigationItem::query()
-            ->where('is_active', true)
-            ->whereHas('permission', fn ($query) => $query->whereIn('slug', $permissionSlugs))
-            ->orderBy('sort_order')
-            ->get(['label', 'route_name', 'icon_key']);
-
-        return response()->json(['data' => $items]);
+Route::middleware('throttle:10,1')->post('/auth/login', [AuthController::class, 'login']);
+Route::middleware('throttle:3,1')->post('/auth/forgot-password', [AuthController::class, 'forgot']);
+Route::middleware('throttle:5,1')->post('/auth/reset-password', [AuthController::class, 'reset']);
+Route::middleware(['auth', 'single.session', 'password.changed'])->group(function () {
+    Route::get('/auth/me', [AuthController::class, 'me']);
+    Route::post('/auth/logout', [AuthController::class, 'logout']);
+    Route::put('/auth/password', [AuthController::class, 'changePassword']);
+    Route::get('/auth/profile', [AuthController::class, 'me']);
+    Route::put('/auth/profile', [AuthController::class, 'profile']);
+    Route::middleware(['admin', 'permission:dashboard.view'])->get('/dashboard', DashboardController::class);
+    Route::middleware('permission:people.view')->group(function () {
+        Route::get('/people', [PersonController::class, 'index']);
+        Route::get('/people/{person}', [PersonController::class, 'show']);
     });
-
-    Route::get('/dashboard', DashboardController::class)
-        ->middleware(RequirePermission::class.':dashboard.view');
-
-    Route::post('/imports', [ImportController::class, 'store'])
-        ->middleware(RequirePermission::class.':imports.manage');
-
-    Route::middleware(RequirePermission::class.':people.manage')->group(function (): void {
-        Route::get('/people', [PeopleController::class, 'index']);
-        Route::post('/people', [PeopleController::class, 'store']);
-        Route::get('/people/{person}', [PeopleController::class, 'show']);
-        Route::patch('/people/{person}', [PeopleController::class, 'update']);
-        Route::delete('/people/{person}', [PeopleController::class, 'destroy']);
+    Route::middleware('permission:people.create')->post('/people', [PersonController::class, 'store']);
+    Route::middleware('permission:people.update')->put('/people/{person}', [PersonController::class, 'update']);
+    Route::middleware('permission:people.delete')->delete('/people/{person}', [PersonController::class, 'destroy']);
+    Route::middleware('permission:users.view')->group(function () {
+        Route::get('/users', [UserController::class, 'index']);
+        Route::get('/roles', [UserController::class, 'roles']);
     });
-    Route::post('/people/{person}/unlock', [PeopleController::class, 'unlock'])
-        ->middleware(RequirePermission::class.':users.unlock');
+    Route::middleware(['admin', 'permission:users.create'])->post('/users', [UserController::class, 'store']);
+    Route::middleware(['admin', 'permission:users.update'])->put('/users/{user}', [UserController::class, 'update']);
+    Route::middleware(['admin', 'permission:users.update'])->post('/users/{user}/unlock', [UserController::class, 'unlock']);
+    Route::middleware(['admin', 'permission:users.delete'])->delete('/users/{user}', [UserController::class, 'destroy']);
+    Route::middleware(['admin', 'permission:imports.create'])->post('/imports/people', [ImportController::class, 'store']);
+    Route::middleware(['admin', 'permission:roles.manage'])->group(function () {
+        Route::get('/permissions', [RoleController::class, 'permissions']);
+        Route::post('/roles', [RoleController::class, 'store']);
+        Route::put('/roles/{role}', [RoleController::class, 'update']);
+        Route::delete('/roles/{role}', [RoleController::class, 'destroy']);
+    });
+    Route::middleware('permission:audit.view')->get('/audit', [AuditController::class, 'index']);
 });
