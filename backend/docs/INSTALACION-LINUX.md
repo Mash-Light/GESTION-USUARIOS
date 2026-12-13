@@ -1,6 +1,6 @@
 # Instalación y operación en Linux
 
-Esta guía describe una instalación nueva. Ejecución en Linux pendiente de validación en un host Linux. La aplicación conserva Laravel 13, PHP 8.5, React 19 y MySQL 8.4 LTS.
+Esta guía describe una instalación nueva en Linux. El CI ya ejecuta instalación de dependencias, compilación, migraciones y pruebas en un runner Ubuntu efímero. No se realizó un despliegue independiente en un host Linux, que no es requisito de esta prueba. La aplicación conserva Laravel 13, PHP 8.5, React 19 y MySQL 8.4 LTS.
 
 ## Preparar una instalación aislada
 
