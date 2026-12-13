@@ -1,0 +1,22 @@
+{
+    "server": "8.4.13",
+    "database": "gestion_usuarios_senior_test",
+    "query": "SELECT id FROM people WHERE identification = ?",
+    "synthetic_parameter": "6123456704",
+    "plan": [
+        {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "people",
+            "partitions": null,
+            "type": "const",
+            "possible_keys": "people_identification_unique",
+            "key": "people_identification_unique",
+            "key_len": "42",
+            "ref": "const",
+            "rows": 1,
+            "filtered": 100,
+            "Extra": "Using index"
+        }
+    ]
+}

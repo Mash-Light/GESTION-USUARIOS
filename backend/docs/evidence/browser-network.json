@@ -1,0 +1,392 @@
+[
+    {
+        "url": "http://127.0.0.1:8015/api/dashboard",
+        "method": "GET",
+        "status": 401,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/html"
+    },
+    {
+        "url": "http://127.0.0.1:8015/build/assets/app-Y-q2El6V.css",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/css"
+    },
+    {
+        "url": "http://127.0.0.1:8015/build/assets/app-BEuwgTfP.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/javascript"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/auth/me",
+        "method": "GET",
+        "status": 401,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/auth/login",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSJXaW5kb3dUZXh0IiBkPSJNMjAgM2gtMVYxaC0ydjJIN1YxSDV2Mkg0Yy0xLjEgMC0yIC45LTIgMnYxNmMwIDEuMS45IDIgMiAyaDE2YzEuMSAwIDItLjkgMi0yVjVjMC0xLjEtLjktMi0yLTJ6bTAgMThINFY4aDE2djEzeiIvPjxwYXRoIGZpbGw9Im5vbmUiIGQ9Ik0wIDBoMjR2MjRIMHoiLz48L3N2Zz4=",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/svg+xml"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/dashboard",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/people?q=&page=1&sort=first_surname&direction=asc",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/users?q=&page=1&sort=name&direction=asc&status=",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/people?q=&page=1&without_account=1",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/roles",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/audit?page=1&event=",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/roles",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/permissions",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/imports/people",
+        "method": "POST",
+        "status": 201,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/auth/logout",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/auth/login",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/auth/profile",
+        "method": "PUT",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/people?q=&page=1&sort=first_surname&direction=asc",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/dashboard",
+        "method": "GET",
+        "status": 403,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/users",
+        "method": "GET",
+        "status": 403,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/auth/logout",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/auth/login",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/dashboard",
+        "method": "GET",
+        "status": 403,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/imports/people",
+        "method": "POST",
+        "status": 403,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/reset-password/token-ficticio?email=unknown%40example.test",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/html"
+    },
+    {
+        "url": "http://127.0.0.1:8015/build/assets/app-Y-q2El6V.css",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/css"
+    },
+    {
+        "url": "http://127.0.0.1:8015/build/assets/app-DcRy50ci.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/javascript"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/auth/me",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/auth/reset-password",
+        "method": "POST",
+        "status": 422,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/html"
+    },
+    {
+        "url": "http://127.0.0.1:8015/build/assets/app-Y-q2El6V.css",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/css"
+    },
+    {
+        "url": "http://127.0.0.1:8015/build/assets/app-CWxbovbr.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/javascript"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/auth/me",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSJXaW5kb3dUZXh0IiBkPSJNMjAgM2gtMVYxaC0ydjJIN1YxSDV2Mkg0Yy0xLjEgMC0yIC45LTIgMnYxNmMwIDEuMS45IDIgMiAyaDE2YzEuMSAwIDItLjkgMi0yVjVjMC0xLjEtLjktMi0yLTJ6bTAgMThINFY4aDE2djEzeiIvPjxwYXRoIGZpbGw9Im5vbmUiIGQ9Ik0wIDBoMjR2MjRIMHoiLz48L3N2Zz4=",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/svg+xml"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/auth/logout",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/auth/forgot-password",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/auth/login",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/users?q=&page=1&sort=name&direction=asc&status=",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/people?q=&page=1&without_account=1",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/roles",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/users",
+        "method": "POST",
+        "status": 201,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/users?q=&page=1&sort=name&direction=asc&status=",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/people?q=&page=1&without_account=1",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/users?q=Pnavegadors&page=1&sort=name&direction=asc&status=",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/users/50",
+        "method": "PUT",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/users?q=Pnavegadors&page=1&sort=name&direction=asc&status=",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/users/50",
+        "method": "DELETE",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/users?q=Pnavegadors&page=1&sort=name&direction=asc&status=",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/roles",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/permissions",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/roles",
+        "method": "POST",
+        "status": 201,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/roles/38",
+        "method": "PUT",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/roles/38",
+        "method": "DELETE",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/people?q=&page=1&sort=first_surname&direction=asc",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/people",
+        "method": "POST",
+        "status": 201,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/people?q=&page=1&sort=first_surname&direction=asc",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/people?q=6723458910&page=1&sort=first_surname&direction=asc",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/people/140",
+        "method": "PUT",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/people?q=6723458910&page=1&sort=first_surname&direction=asc",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/people/140",
+        "method": "DELETE",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/people?q=6723458910&page=1&sort=first_surname&direction=asc",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/dashboard",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json"
+    },
+    {
+        "url": "http://127.0.0.1:8015/api/imports/people",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json"
+    }
+]

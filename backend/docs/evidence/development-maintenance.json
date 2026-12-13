@@ -1,0 +1,20 @@
+{
+    "database": "gestion_usuarios_senior",
+    "people_normalized": 5,
+    "usernames_normalized": 2,
+    "emails_and_password_hashes_preserved": true,
+    "people_count": 7,
+    "user_count": 2,
+    "pending_migrations": 0,
+    "invalid_identifications": 0,
+    "invalid_usernames": 0,
+    "routine_fields": [
+        "total_users",
+        "total_people",
+        "locked_users",
+        "active_sessions",
+        "total_sessions",
+        "failed_login_attempts"
+    ],
+    "private_backup_fields_sha256": "a4d2e32f32348a3f1657d6ddf48c5b9948d2275edd1cd99cae6fa314db2b163c"
+}

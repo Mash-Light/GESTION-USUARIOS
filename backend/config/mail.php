@@ -16,6 +16,8 @@ return [
 
     'default' => env('MAIL_MAILER', 'log'),
 
+    'identity_domain' => env('IDENTITY_EMAIL_DOMAIN', 'mail.com'),
+
     /*
     |--------------------------------------------------------------------------
     | Mailer Configurations

@@ -1,0 +1,9 @@
+vendor/
+node_modules/
+public/
+storage/
+bootstrap/cache/
+.env*
+*.lock
+package-lock.json
+*.min.*
