@@ -45,7 +45,7 @@ jobs:
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: '8.5'
           extensions: curl, fileinfo, gd, intl, mbstring, openssl, pdo_pgsql, pgsql, zip
           coverage: none
 
@@ -74,25 +74,47 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
 
+      - name: Locate the React package
+        id: app
+        run: |
+          if [ -f frontend/package.json ]; then
+            echo "path=frontend" >> "$GITHUB_OUTPUT"
+          elif [ -f backend/package.json ]; then
+            echo "path=backend" >> "$GITHUB_OUTPUT"
+          else
+            echo "No React package found" >&2
+            exit 1
+          fi
+
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
           node-version: '22'
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
 
       - name: Install npm dependencies
-        working-directory: frontend
+        working-directory: ${{ steps.app.outputs.path }}
         run: npm ci
 
+      - name: Detect optional checks
+        id: scripts
+        working-directory: ${{ steps.app.outputs.path }}
+        run: |
+          node -e "const s = require('./package.json').scripts || {}; console.log('typecheck=' + Boolean(s.typecheck)); console.log('format=' + Boolean(s['format:check']));" >> "$GITHUB_OUTPUT"
+
       - name: Check TypeScript types
-        working-directory: frontend
+        if: steps.scripts.outputs.typecheck == 'true'
+        working-directory: ${{ steps.app.outputs.path }}
         run: npm run typecheck
 
+      - name: Check formatting
+        if: steps.scripts.outputs.format == 'true'
+        working-directory: ${{ steps.app.outputs.path }}
+        run: npm run format:check
+
       - name: Run linter
-        working-directory: frontend
+        working-directory: ${{ steps.app.outputs.path }}
         run: npm run lint
 
       - name: Build production frontend
-        working-directory: frontend
+        working-directory: ${{ steps.app.outputs.path }}
         run: npm run build
