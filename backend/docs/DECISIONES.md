@@ -24,4 +24,4 @@ Volver a obtener EXPLAIN en el motor destino. Repetir pruebas funcionales, concu
 
 ## Límites de entrega
 
-Las siete horas y cualquier comunicación externa solo pueden verificarse con registros reales. La revisión del PDF distingue el modelo ilustrativo de sus reglas obligatorias. Los pendientes verificables se mantienen en la matriz. La documentación Linux describe el procedimiento, y debe registrarse por separado cualquier ejecución real en Linux.
+El usuario confirmó que el plazo de siete horas perteneció al ejercicio ya finalizado y lo excluyó de la aceptación actual; la matriz conserva R01 como N/A histórico sin reconstruir tiempos ni comunicaciones. La revisión del PDF distingue el modelo ilustrativo de sus reglas obligatorias y conserva los demás estados verificables.

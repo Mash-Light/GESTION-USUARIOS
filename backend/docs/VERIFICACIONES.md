@@ -50,7 +50,7 @@ Las contraseñas admiten de 8 caracteres a 72 bytes, mayúscula Unicode, signo y
 
 ## Limitaciones
 
-No hay evidencia independiente de haber terminado en siete horas ni de comunicaciones externas. Esos puntos conservan su estado externo.
+El plazo de siete horas y cualquier ampliación pertenecen al ejercicio ya finalizado; por decisión del usuario no se evalúan como condiciones actuales de aceptación. No se reconstruyen tiempos ni comunicaciones retroactivamente.
 
 El CI de GitHub para el commit 06b2cad8 ejecutó en un runner Ubuntu efímero la instalación Composer/npm, build Vite, migraciones y suite Laravel en MySQL, y migraciones más seeders en PostgreSQL 16 ([ejecución](https://github.com/Mash-Light/GESTION-USUARIOS/actions/runs/49161815248)). No se realizó un despliegue de producción en un host Linux independiente, que queda fuera del alcance de esta prueba. El desarrollo y la suite de Laravel usan MySQL; no se afirma que la aplicación completa haya sido migrada o probada en PostgreSQL.
 
